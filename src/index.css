@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  line-height: 1.5;
+  font-weight: 400;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 服务卡片容器：桌面5列，卡片间距10px */
+.service-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* 服务卡片：白底、8px圆角、轻阴影 */
+.service-card {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 12px 10px;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  will-change: transform;
+}
+
+/* 图标与文字：水平居中对齐 */
+.service-card-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.service-card-label {
+  font-size: 14px;
+  color: #333333;
+  line-height: 1.45;
+}
+
+.merchant-responsive-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1vw, 16px);
+}
+
+.merchant-responsive-grid > * {
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .merchant-responsive-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 图标渐变色 */
+.service-icon-food { background: linear-gradient(135deg, #FF8A00, #FF5000); }
+.service-icon-spot { background: linear-gradient(135deg, #F8D147, #FF5000); }
+.service-icon-hotel { background: linear-gradient(135deg, #0084FF, #00C6FF); }
+.service-icon-movie { background: linear-gradient(135deg, #7B61FF, #5B8CFF); }
+.service-icon-takeout { background: linear-gradient(135deg, #FF7A45, #FF4D4F); }
+.service-icon-shopping { background: linear-gradient(135deg, #FF4D6D, #FF7A45); }
+.service-icon-leisure { background: linear-gradient(135deg, #2BCBBA, #20A39E); }
+.service-icon-fitness { background: linear-gradient(135deg, #36CFC9, #13C2C2); }
+.service-icon-beauty { background: linear-gradient(135deg, #FF85C0, #FF4D8B); }
+.service-icon-travel { background: linear-gradient(135deg, #40A9FF, #1D39C4); }
+
+/* 响应式布局：平板4列，手机2列 */
+@media (max-width: 1024px) {
+  .service-cards-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .service-cards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .service-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
